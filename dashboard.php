@@ -1,0 +1,12 @@
+<?php
+session_start(); require_once "koneksi.php"; wajibLogin();
+$total = (int)$conn->query("SELECT COUNT(*) n FROM peminjaman")->fetch_assoc()["n"];
+$hari = (int)$conn->query("SELECT COUNT(*) n FROM peminjaman WHERE tanggal_pinjam=CURDATE()")->fetch_assoc()["n"];
+?>
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dashboard SIM-LAB</title><link rel="stylesheet" href="style.css"></head><body>
+<header class="top"><a class="brand" href="dashboard.php">SIM-LAB</a><nav><a href="dashboard.php">Dashboard</a><a href="index.php">Data Peminjaman</a><a href="#aturan">Tata Tertib</a></nav><span>Halo, <?= e($_SESSION["nama"]) ?> · <a href="logout.php">Logout</a></span></header>
+<main class="container"><p class="eyebrow">AREA ASISTEN LABORATORIUM</p><h1>Dashboard</h1><p class="muted">Sistem Peminjaman Inventaris Laboratorium</p>
+<section class="stats"><article><small>Total Peminjaman</small><strong><?= $total ?></strong></article><article><small>Peminjaman Hari Ini</small><strong><?= $hari ?></strong></article><article><small>Kategori Inventaris</small><strong><?= count($kategori_alat) ?></strong></article></section>
+<section class="panel"><h2>Jadwal Piket Asisten</h2><div class="scroll"><table><thead><tr><th rowspan="2">Hari</th><th colspan="2">Sesi</th><th rowspan="2">Penanggung Jawab</th></tr><tr><th>Pagi</th><th>Siang</th></tr></thead><tbody><tr><td>Senin - Rabu</td><td>08:00 - 11:30</td><td>13:00 - 16:00</td><td rowspan="2">Asisten Laboratorium</td></tr><tr><td>Kamis - Jumat</td><td>08:00 - 11:00</td><td>13:30 - 16:00</td></tr></tbody><tfoot><tr><td colspan="4">Peminjaman di luar jam operasional memerlukan izin petugas laboratorium.</td></tr></tfoot></table></div></section>
+<section class="panel" id="aturan"><h2>Tata Tertib Peminjaman</h2><ol><li>Login menggunakan akun asisten terdaftar.</li><li>Periksa kode, nama, dan jumlah inventaris sebelum dicatat.</li><li>Periksa kondisi dan kelengkapan alat.</li><li>Catat tanggal dan jam peminjaman dengan benar.</li><li>Laporkan kerusakan atau kehilangan kepada petugas laboratorium.</li></ol></section>
+<a class="btn" href="index.php">Kelola Data Peminjaman</a> <a class="btn secondary" href="tambah.php">+ Tambah Peminjaman</a></main><footer>SIM-LAB · Diya Naura Alifa · 2507071023</footer></body></html>
